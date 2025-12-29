@@ -1,0 +1,528 @@
+/* ===================================
+   IMPORTS AND FONTS
+   =================================== */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700&display=swap');
+
+/* ===================================
+   COLOR VARIABLES
+   =================================== */
+:root {
+    --white: hsl(0, 0%, 100%);
+    --slate-100: hsl(202, 86%, 94%);
+    --slate-300: hsl(203, 41%, 72%);
+    --slate-500: hsl(200, 26%, 54%);
+    --slate-700: hsl(200, 24%, 40%);
+    --slate-900: hsl(202, 55%, 16%);
+    --lime: hsl(61, 70%, 52%);
+    --red: hsl(4, 69%, 50%);
+}
+
+/* ===================================
+   GLOBAL RESET
+   =================================== */
+*,
+*::before,
+*::after {
+    box-sizing: inherit;
+    margin: 0;
+    padding: 0;
+}
+
+/* ===================================
+   BASE STYLES (MOBILE FIRST)
+   =================================== */
+body {
+    box-sizing: border-box;
+    min-height: 100vh;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 500;
+    font-size: 1rem;
+    color: var(--slate-900);
+    line-height: 1.5;
+    letter-spacing: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: var(--slate-100);
+}
+
+/* ===================================
+   MAIN CONTAINER
+   =================================== */
+.container {
+    width: 100%;
+    max-width: 688px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+/* ===================================
+   CALCULATOR FORM SECTION
+   =================================== */
+.calculator {
+    width: 100%;
+    background: var(--white);
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Calculator header */
+.calculator-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.calculator-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 0;
+    color: var(--slate-900);
+    margin-bottom: 0.5rem;
+}
+
+/* Clear all button */
+.calculator-clear {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--slate-500);
+    text-decoration: underline;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.calculator-clear:hover,
+.calculator-clear:focus-visible {
+    color: var(--slate-900);
+}
+
+/* ===================================
+   INPUT FIELDS
+   =================================== */
+/* Input wrapper with prefix/suffix */
+.calculator-input-wrapper {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--slate-300);
+    border-radius: 0.25rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--slate-900);
+}
+
+.calculator-input-wrapper:focus-within {
+    border-color: var(--lime);
+}
+
+/* Input prefix (£ symbol) */
+.calculator-input-prefix {
+    background-color: var(--slate-100);
+    color: var(--slate-900);
+    border-radius: 0.25rem 0 0 0.25rem;
+    font-weight: 700;
+    padding: 1rem;
+}
+.calculator-input-wrapper:focus-within .calculator-input-prefix {
+    background-color: var(--lime);
+    color: var(--slate-900);
+}
+
+/* Input suffix (years, %) */
+.calculator-input-suffix {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--slate-100);
+    border-radius: 0 0.25rem 0.25rem 0;
+    font-size: 1.125rem;
+    color: var(--slate-900);
+    font-weight: 700;
+    padding: 1rem;
+    min-width: 4rem;
+}
+
+.calculator-input-wrapper:focus-within .calculator-input-suffix {
+    background-color: var(--lime);
+    color: var(--slate-900);
+}
+
+/* Input fields */
+.calculator-amount-input,
+.calculator-term-input,
+.calculator-interest-rate-input {
+    width: 100%;
+    min-height: 3rem;
+    border: none;
+    outline: none;
+    padding: 1rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--slate-900);
+}
+
+/* Input field containers */
+.calculator-mortgage-amount,
+.calculator-term,
+.calculator-interest-rate,
+.calculator-mortgage-type {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* Input labels */
+.calculator-amount-label,
+.calculator-term-label,
+.calculator-interest-rate-label,
+.calculator-label {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--slate-700);
+    line-height: 1.5;
+    letter-spacing: 0;
+}
+
+/* Input group (term + interest rate) - mobile: stacked */
+.calculator-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* ===================================
+   RADIO BUTTONS (MORTGAGE TYPE)
+   =================================== */
+.calculator-radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.calculator-radio-items {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* Radio button container */
+.calculator-radio-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--slate-300);
+    border-radius: 0.25rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.calculator-radio-item:hover {
+    border-color: var(--lime);
+}
+
+.calculator-radio-item:has(input:checked) {
+    background-color: hsl(61, 70%, 95%);
+    border-color: var(--lime);
+}
+
+/* Hide default radio button */
+.calculator-radio-item input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
+/* Custom radio button circle */
+.calculator-radio-custom {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--slate-300);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: border-color 0.3s ease;
+}
+
+/* Inner dot when selected */
+.calculator-radio-custom::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--lime);
+    transform: scale(0);
+    transition: transform 0.2s ease;
+}
+
+.calculator-radio-item input[type="radio"]:checked + .calculator-radio-custom {
+    border-color: var(--lime);
+}
+
+.calculator-radio-item input[type="radio"]:checked + .calculator-radio-custom::after {
+    transform: scale(1);
+}
+
+.calculator-radio-label {
+    font-weight: 700;
+    color: var(--slate-900);
+    flex: 1;
+}
+
+/* ===================================
+   CALCULATE BUTTON
+   =================================== */
+.calculator-button {
+    width: 100%;
+    max-width: 327px;
+    min-height: 3.5rem;
+    background: var(--lime);
+    color: var(--slate-900);
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.25;
+    border: none;
+    border-radius: 999rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.calculator-button-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.calculator-button:hover {
+    opacity: 0.5;
+}
+
+.calculator-button:focus-visible {
+    outline: 2px solid var(--lime);
+    outline-offset: 2px;
+}
+
+/* ===================================
+   RESULTS SECTION
+   =================================== */
+.calculator-results {
+    background: var(--slate-900);
+    color: var(--white);
+    padding: 2rem 1.5rem;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===================================
+   EMPTY STATE (DEFAULT)
+   =================================== */
+.calculator-results-empty {
+    display: flex;
+    margin: auto 0;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+}
+
+.calculator-results-illustration {
+    max-width: 192px;
+    width: 100%;
+    height: auto;
+}
+
+/* ===================================
+   COMPLETED STATE (AFTER CALCULATION)
+   =================================== */
+.calculator-results-completed {
+    display: none;
+    flex-direction: column;
+    gap: 1rem;
+    min-height: 100%;
+}
+
+.calculator-results-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 0;
+}
+
+.calculator-results-text {
+    font-size: 1rem;
+    color: var(--slate-300);
+}
+
+/* Results container */
+.calculator-results-items {
+    box-sizing: border-box;
+    border-top: 4px solid var(--lime);
+    border-radius: 0.5rem;
+    margin-top: 0.5rem;
+    padding: 1.5rem 1rem;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background: rgba(0, 0, 0, 0.25);
+}
+
+/* Monthly repayment result */
+.calculator-results-item-monthly {
+    border-bottom: 1px solid rgba(154, 190, 213, 0.25);
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    color: var(--lime);
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+/* Total repayment result */
+.calculator-results-item-total {
+    padding-top: 1rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.calculator-results-item-title {
+    color: var(--slate-300);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0;
+    margin-bottom: 0.5rem;
+}
+
+/* ===================================
+   ERROR STATES
+   =================================== */
+.calculator-input-error {
+    display: none;
+    font-size: 0.875rem;
+    color: var(--red);
+}
+
+/* ===================================
+   FOOTER / ATTRIBUTION
+   =================================== */
+.attribution {
+    font-size: 0.75rem;
+    background: var(--slate-900);
+    width: 100%;
+    color: var(--slate-100);
+    text-align: center;
+}
+
+.attribution a {
+    color: var(--slate-300);
+}
+
+/* ===================================
+   RESPONSIVE DESIGN - TABLET (720px)
+   =================================== */
+@media (min-width: 720px) {
+    /* Container with rounded corners */
+    .container {
+        margin: 2.5rem;
+        border-radius: 1.5rem;
+    }
+
+    /* Calculator with top rounded corners */
+    .calculator {
+        padding: 2.5rem;
+        border-radius: 1.5rem 1.5rem 0 0;
+    }
+
+    /* Header: horizontal layout */
+    .calculator-header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+    }
+
+    /* Input group: side by side */
+    .calculator-input-group {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    /* Button with top margin */
+    .calculator-button {
+        margin-top: 1rem;
+    }
+
+    /* Results with bottom rounded corners */
+    .calculator-results {
+        padding: 2.5rem;
+        border-radius: 0 0 1.5rem 1.5rem;
+    }
+
+    .calculator-results-items {
+        margin-top: 1rem;
+        padding: 2rem;
+    }
+
+    .calculator-results-item-monthly {
+        padding-bottom: 2rem;
+    }
+
+    .calculator-results-item-total {
+        padding-top: 2rem;
+    }
+
+    /* Attribution: light background */
+    .attribution {
+        background: var(--slate-100);
+        color: var(--slate-900);
+    }
+
+    .attribution a {
+        color: var(--slate-700);
+    }
+}
+
+/* ===================================
+   RESPONSIVE DESIGN - DESKTOP (1024px)
+   =================================== */
+@media (min-width: 1024px) {
+    /* Side-by-side layout */
+    .container {
+        flex-direction: row;
+        max-width: 1008px;
+        background: var(--white);
+    }
+
+    /* Calculator: left half */
+    .calculator {
+        width: 50%;
+        border-radius: 1.5rem 0 0 1.5rem;
+    }
+
+    /* Results: right half with curved bottom-left */
+    .calculator-results {
+        width: 50%;
+        border-radius: 0 1.5rem 1.5rem 5rem;
+        min-height: -webkit-fill-available;
+        min-height: -moz-available;
+        min-height: -ms-available;
+    }
+
+    /* Button: adjusted width */
+    .calculator-button {
+        max-width: 314px;
+    }
+}

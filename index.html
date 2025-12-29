@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- ===================================
+       META TAGS AND CONFIGURATION
+       =================================== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <title>Frontend Mentor | Mortgage repayment calculator</title>
+
+  <!-- ===================================
+       STYLES
+       =================================== -->
+  <link rel="stylesheet" href="./styles/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700&display=swap">
+</head>
+
+<body>
+  
+  <!-- ===================================
+       MAIN CONTAINER
+       =================================== -->
+  <div class="container">
+    
+    <!-- ===================================
+         CALCULATOR FORM SECTION
+         =================================== -->
+    <article class="calculator">
+      
+      <!-- Calculator header -->
+      <header class="calculator-header">
+        <h1 class="calculator-title">Mortgage calculator</h1>
+        <button type="button" class="calculator-clear" aria-label="Clear all inputs">Clear All</button>
+      </header>
+
+      <!-- Mortgage amount input -->
+      <div class="calculator-mortgage-amount">
+        <label for="mortgage-amount" class="calculator-amount-label">Mortgage Amount</label>
+        <div class="calculator-input-wrapper">
+          <span class="calculator-input-prefix">£</span>
+          <input type="text" id="mortgage-amount" class="calculator-amount-input">
+        </div>
+        <span class="calculator-input-error">This field is required.</span>
+      </div>
+
+      <!-- Mortgage term and interest rate group -->
+      <div class="calculator-input-group">
+        
+        <!-- Mortgage term input -->
+        <div class="calculator-term">
+          <label for="mortgage-term" class="calculator-term-label">Mortgage Term</label>
+          <div class="calculator-input-wrapper">
+            <input type="text" id="mortgage-term" class="calculator-term-input">
+            <span class="calculator-input-suffix">years</span>
+          </div>
+          <span class="calculator-input-error">This field is required.</span>
+        </div>
+
+        <!-- Interest rate input -->
+        <div class="calculator-interest-rate">
+          <label for="interest-rate" class="calculator-interest-rate-label">Interest Rate</label>
+          <div class="calculator-input-wrapper">
+            <input type="text" id="interest-rate" class="calculator-interest-rate-input">
+            <span class="calculator-input-suffix">%</span>
+          </div>
+          <span class="calculator-input-error">This field is required.</span>
+        </div>
+        
+      </div>
+
+      <!-- Mortgage type radio buttons -->
+      <div class="calculator-mortgage-type">
+        <label class="calculator-label">Mortgage Type</label>
+        <div class="calculator-radio-group">
+          <div class="calculator-radio-items">
+            
+            <!-- Repayment option -->
+            <label class="calculator-radio-item">
+              <input type="radio" name="type" id="repayment" />
+              <span class="calculator-radio-custom"></span>
+              <span class="calculator-radio-label">Repayment</span>
+            </label>
+
+            <!-- Interest only option -->
+            <label class="calculator-radio-item">
+              <input type="radio" name="type" id="interest-only" />
+              <span class="calculator-radio-custom"></span>
+              <span class="calculator-radio-label">Interest Only</span>
+            </label>
+            
+          </div>
+          <span class="calculator-input-error">This field is required.</span>
+        </div>
+      </div>
+
+      <!-- Calculate button -->
+      <button class="calculator-button" type="button" id="calculate-button" aria-label="Calculate repayments">
+        <img src="./assets/images/icon-calculator.svg" alt="Calculator icon" class="calculator-button-icon">
+        <span>Calculate Repayments</span>
+      </button>
+      
+    </article>
+
+    <!-- ===================================
+         RESULTS SECTION
+         =================================== -->
+    <article class="calculator-results">
+      
+      <!-- Empty state (shown by default) -->
+      <div class="calculator-results-empty">
+        <img src="./assets/images/illustration-empty.svg" alt="Empty results illustration"
+          class="calculator-results-illustration">
+        <h2 class="calculator-results-title">Results shown here</h2>
+        <p class="calculator-results-text">
+          Complete the form and click "calculate repayments" to see what your monthly
+          repayments would be.
+        </p>
+      </div>
+
+      <!-- Completed state (shown after calculation) -->
+      <div class="calculator-results-completed">
+        <h2 class="calculator-results-title">Your results</h2>
+        <p class="calculator-results-text">
+          Your results are shown below based on the information you provided. To adjust
+          the results, edit the form and click "calculate repayments" again.
+        </p>
+
+        <!-- Results display -->
+        <div class="calculator-results-items">
+          
+          <!-- Monthly repayment -->
+          <div class="calculator-results-item-monthly">
+            <h3 class="calculator-results-item-title">Your monthly repayments</h3>
+            <span class="calculator-results-item-monthly" id="results-monthly">$0.00</span>
+          </div>
+
+          <!-- Total repayment -->
+          <div class="calculator-results-item-total">
+            <h3 class="calculator-results-item-title">Total you'll repay over the term</h3>
+            <span class="calculator-results-item-total" id="results-total">$0.00</span>
+          </div>
+          
+        </div>
+      </div>
+      
+    </article>
+
+  </div>
+
+  <!-- ===================================
+       ATTRIBUTION FOOTER
+       =================================== -->
+  <div class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank" rel="noopener">Frontend Mentor</a>.
+    Coded by <a href="#" target="_blank" rel="noopener">Kostek</a>.
+  </div>
+
+  <!-- ===================================
+       SCRIPTS
+       =================================== -->
+  <script src="./scripts/script.js"></script>
+
+</body>
+
+</html>
